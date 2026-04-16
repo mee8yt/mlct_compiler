@@ -195,7 +195,6 @@ class Parser:
 								# парсим аргумент так, чтобы получить только 1 элемент
 								arg = self.unpackArgs(self.parseArgs(Token(TokensL.SEMICOLON))[:1])[0]
 								arg.value = arg.value[:1]
-								print(arg)
 								# "item" or "values": if val.type == ITEM => "item"; else => "values" # крч либо установить равно либо предмет
 								match arg.value[0].kind:
 									case ValueTypes.ITEM:
@@ -228,16 +227,13 @@ class Parser:
 										token = self.next()
 								else:
 									parsed = self.parseValueStatement()
-									print(parsed.type)
 									if parsed.type == Tokens.ENUM:
-										print("в енам передан енам")
 										const = parsed.value
 									else:
 										const = [parsed]
 								self.next()
 								self.eat(TokensL.SEMICOLON)
 								self.index -= 1
-								print(Node(Tokens.ENUM, value=const))
 								Parser.constants[name] = Node(Tokens.ENUM, value=const)
 							else:
 								Error(e.ERROR, e.PARSE_ERROR, e.EXPRESSION_ERROR, self.get(-3).value, comment=t.get("error.parser_error.constant_already_exists", name), crashContent=self.nodes)
@@ -287,7 +283,6 @@ class Parser:
 									values.append(Value(ValueTypes.PRIMITIVE, token=token, shell=None).value)
 								token = self.next()
 							node = Node(Tokens.GLOBAL_COMMENT, commentName, values)
-							print(node)
 							self.nodes.append(node)
 							self.eat(TokensL.CLOSE_PARENT)
 							self.eat(TokensL.SEMICOLON)

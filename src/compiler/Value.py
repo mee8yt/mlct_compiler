@@ -152,9 +152,7 @@ class Value:
         args_entry = {}
         for default_arg_name, default_arg_val in fabric_args.items():
             arg = Parser.Parser.get_named_argument_from_node(unpacked_args, default_arg_name)
-            print(arg)
             if (not arg is None) and (arg.value[0].type != ValueTypes.NULL):
-                print("прошло", arg.value[0].type)
                 arg = arg.value
                 if not isinstance(default_arg_val, list) and len(arg) > 1:
                     Error(e.ERROR, e.PARSE_ERROR, e.ARGUMENT_ERROR, None, comment=t.get("error.parser_error.factory.got_more_than", default_arg_name, kind, len(arg)))
