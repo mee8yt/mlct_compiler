@@ -1,0 +1,9 @@
+{
+	"language": "ru",
+	"ask_file_name": true,
+	"default_file_name": "test.mlct",
+	"result_tab_spaces": "\t",
+	"send_debug_to_console": false,
+	"write_debug_to_logs": true,
+	"ask_enter_to_exit": true
+}

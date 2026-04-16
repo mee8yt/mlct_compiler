@@ -1,0 +1,14 @@
+{
+    "MLCT": [
+        {"type": "FABRIC", "kind": "item", "args": {
+            "id": {"type": "PRIMITIVE", "token": "STRING", "shell": "p", "value": "diamond"},
+            "name": {"type": "PRIMITIVE", "token": "STRING", "shell": null, "value": "&e&lMLCT"},
+            "lore": [
+                {"type": "PRIMITIVE", "token": "STRING", "shell": null, "value": "&7&lлучши мод"},
+                {"type": "PRIMITIVE", "token": "STRING", "shell": null, "value": "во всом мире"}
+            ]
+        }}
+    ],
+    "true": {"type": "PRIMITIVE", "token": "STRING", "shell": "p", "value": "true"},
+    "false": {"type": "PRIMITIVE", "token": "STRING", "shell": "p", "value": "false"}
+}
