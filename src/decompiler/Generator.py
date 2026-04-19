@@ -1,4 +1,3 @@
-from src.decompiler.Token import Token
 from src.decompiler.Lexer import Lexer as Tokens
 
 class Generator:
