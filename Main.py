@@ -91,7 +91,7 @@ def compile_code(file_path):
         text = ""
         for i in debug:
             text = text + i + "\n"
-        write(f"log_{datetime.datetime.now()}.txt", text)
+        write_log(f"log_{datetime.datetime.now()}.txt", text)
 
 def decompile_code(file_path):
     try:
