@@ -12,7 +12,7 @@ def crash(**args):
     content = content + "\n" +line
 
     if args["crash_content"] is not None:
-        content = content + "\n"*2 + "Crash other\n" + line
+        content = content + "\n"*2 + "Crash content\n" + line
         for elem in args["crash_content"]:
             content = content + "\n\t> " + elem.__str__()
         content = content + "\n\t> HERE IS ERROR" + "\n" + line
