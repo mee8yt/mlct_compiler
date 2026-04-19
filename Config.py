@@ -33,6 +33,7 @@ try:
     debugConsole =          config["send_debug_to_console"]
     debugDump =             config["write_debug_to_logs"]
     askEnterToExit =        config["ask_enter_to_exit"]
+    compile_output_path =   config["compile_output_path"]
 except FileNotFoundError:
     sys.exit("Config.json not found")
 except KeyError as e:
