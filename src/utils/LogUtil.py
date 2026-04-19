@@ -17,7 +17,12 @@ def crash(**args):
             content = content + "\n\t> " + elem.__str__()
         content = content + "\n\t> HERE IS ERROR" + "\n" + line
 
-    write("last_crash.txt", content)
+    content = content + "\n" * 2 + "Stacktrace\n" + line
+    for elem in traceback.format_stack()[2:-2]:
+        content = content + "\n\t> " + elem.__str__()
+    content = content + line
+
+    write_log("last_crash.txt", content)
     if Config.askEnterToExit:
         input()
     sys.exit()
