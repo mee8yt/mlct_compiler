@@ -50,12 +50,14 @@ def compile_code(file_path):
     builder.build()
     result = builder.generate()
 
-    new_file_path = file_path.split(".")
-    new_file_path.pop(-1)
-    new_file_name = ""
-    for i in new_file_path:
-        new_file_name = new_file_name + i + "."
-    file = open(f"{new_file_name}json", 'w', encoding="UTF-8")
+    new_file_path = Path(file_path).with_suffix(".json")
+    if not Config.compile_output_path is None:
+        compile_output_path = Path(Config.compile_output_path)
+        if not compile_output_path.exists():
+            compile_output_path.mkdir(parents=True, exist_ok=True)
+        new_file_path = new_file_path.name
+        new_file_path = compile_output_path / new_file_path
+    file = open(f"{new_file_path}", 'w', encoding="UTF-8")
     sp = None
     if spaces != 0:
         sp = spaces
