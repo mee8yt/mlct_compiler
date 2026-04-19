@@ -8,7 +8,7 @@ from src.decompiler.Lexer import Lexer as Tokens
 
 
 class Unpacker:
-    """Класс распаковывает скомпилированный вариант кода, и переводит в токенизированный вариант"""
+    """Класс распаковывает скомпилированный вариант кода, переводя его в токены"""
     
     def __init__(self, content):
         self.content = json.loads(content)
