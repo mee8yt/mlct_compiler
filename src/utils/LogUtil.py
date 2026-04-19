@@ -27,9 +27,9 @@ def crash(**args):
         input()
     sys.exit()
 
-def write(file, content):
-    if not os.path.exists(f"{os.path.dirname(Config.path_project)}\logs"):
-        os.makedirs(f"{os.path.dirname(Config.path_project)}\logs")
+def write_log(file, content):
+    if not os.path.exists(f"{os.path.dirname(Config.path_project)}\\logs"):
+        os.makedirs(f"{os.path.dirname(Config.path_project)}\\logs")
     file = "logs/" + file.replace(":", "_")
     with open(file, "w", encoding="UTF-8") as f:
         f.write(content)
