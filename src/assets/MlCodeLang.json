@@ -331,6 +331,9 @@
             "customName": "changeFoodLvl"
         }
     ],
+	"ENTITY_EVENT": [
+		
+	],
     "WORLD_EVENT": [
         {
             "name": "GAME_START",
