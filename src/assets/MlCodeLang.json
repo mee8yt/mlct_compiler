@@ -6,6 +6,12 @@
             "type": "activator",
             "noVariants": false
         },
+		{
+			"name": "ENTITY_EVENT",
+			"customName": "EntityEvent",
+			"type": "activator",
+			"noVariants": false
+		},
         {
             "name": "WORLD_EVENT",
             "customName": "WorldEvent",
