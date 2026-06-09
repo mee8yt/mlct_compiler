@@ -45,7 +45,7 @@ class Unpacker:
                     self.addToken(Tokens.OPEN_PARENT)
                     activator_variant = lang.variants[block["variant"]]["customName"] if block["handler"] not in [
                         "FUNCTION", "LOOP"] else block["variant"]
-                    variant_token = Tokens.CODE if re.fullmatch("[a-zA-Z_]+",
+                    variant_token = Tokens.CODE if re.fullmatch("[a-zA-Z0-9_]+",
                                                                 block["variant"]) else Tokens.PLAIN_VARIABLE
                     self.addToken(variant_token, activator_variant)
                     if block["handler"] == "LOOP":
@@ -65,26 +65,30 @@ class Unpacker:
                 # Обработка действий и условий
                 handler: dict
                 if handler["type"] in ["action", "condition"] and isActivatorPlaced:
-                    self.addToken(Tokens.CODE, handler["customName"])
+                    if block.get("handler") == "ELSE" and block.get("nest"):
+                        self.addToken(Tokens.CODE, "elif")
+                        self.addToken(Tokens.SPACE)
+                        nest_handler = lang.handlers[block.get("nest_handler")]["customName"]
+                        nest_variant = lang.variants[block.get("nest_variant")]["customName"]
+                        self.addToken(Tokens.CODE, nest_handler)
+                        self.addToken(Tokens.DOT)
+                        self.addToken(Tokens.CODE, nest_variant)
+                    else:
+                        self.addToken(Tokens.CODE, handler["customName"])
                     if block.get("variant") is not None:
                         self.addToken(Tokens.DOT)
-                        selectionGroup = block.get("selectionGroup")
+                        is_nest = block.get("nest", False)
                         # определение пути
                         # select.object.handler.variant
-                        if selectionGroup is not None:
-                            selectionGroupName = self.getFromCustom(selectionGroup,
-                                                                    "SELECT_OBJECT_PATH_VARIANTS")  # PLAYER -> player
-                            selection = block["variant"]  # IF_PLAYER_NAME_EQUALS
-                            selectionSplit = selection.split("_")  # ["IF", "PLAYER", "NAME", "EQUALS"]
-                            selectionHandler = "{0}_{1}".format(selectionSplit[0], selectionSplit[1])  # IF_PLAYER
-                            selectionHandler = lang.handlers[selectionHandler]["customName"]  # IF_PLAYER -> ifPlayer
-                            selectionVariant = lang.variants[lang.variants[block["variant"]]["parent"]][
-                                "customName"]  # NAME_EQUALS -> nameEquals
-                            self.addToken(Tokens.CODE, selectionGroupName)
+                        if is_nest:
+                            variant = lang.variants[block["variant"]]["customName"]
+                            nest_handler = lang.handlers[block.get("nest_handler")]["customName"]
+                            nest_variant = lang.variants[block.get("nest_variant")]["customName"]
+                            self.addToken(Tokens.CODE, variant)
                             self.addToken(Tokens.DOT)
-                            self.addToken(Tokens.CODE, selectionHandler)
+                            self.addToken(Tokens.CODE, nest_handler)
                             self.addToken(Tokens.DOT)
-                            self.addToken(Tokens.CODE, selectionVariant)
+                            self.addToken(Tokens.CODE, nest_variant)
                         # handler.variant
                         else:
                             variant = lang.variants[block["variant"]]["customName"]

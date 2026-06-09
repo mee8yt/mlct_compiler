@@ -1,5 +1,6 @@
 import sys
 import os
+import traceback
 import Config
 
 def crash(**args):
@@ -18,7 +19,7 @@ def crash(**args):
         content = content + "\n\t> HERE IS ERROR" + "\n" + line
 
     content = content + "\n" * 2 + "Stacktrace\n" + line
-    for elem in traceback.format_stack()[2:-2]:
+    for elem in traceback.format_stack()[:-2]:
         content = content + "\n\t> " + elem.__str__()
     content = content + line
 

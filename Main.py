@@ -3,16 +3,18 @@
     Транслятор сделан на основе компилятора
     ACII от Iliushenka
 
-    Если хотите поменять пути к файлам, загляните
-    в Config.py, там нет ничего страшного
-
     Баги и вопросы пишите в:
         Discord: mee8yt
         TG: Mee8_32
+
+    Я, как разработчик, признаю, что
+    этот код полностью ужасен и костылен
 """
 
 
 import time, math, datetime
+from pathlib import Path
+import Config
 from Config import *
 from src.compiler.Lexer import Lexer
 from src.compiler.Parser import Parser
@@ -25,7 +27,7 @@ from src.utils.LogUtil import *
 from src.utils.ColorUtil import Color as color
 from src.utils.TranslateUtil import Translator
 
-def compile_code(file_path):
+def compile_code(file_path: str):
     timestart = time.time()
     try:
         f = open(file_path, "r", encoding="UTF-8")
@@ -141,7 +143,7 @@ def decompile_code(file_path):
                 text = ""
                 for i in debug:
                     text = text + i + "\n"
-                write(f"log_{datetime.datetime.now()}.txt", text)
+                write_log(f"log_{datetime.datetime.now()}.txt", text)
         else:
             Error(e.ERROR, e.FILE_ERROR, e.FILE_EMPTY, file_path)
     else:

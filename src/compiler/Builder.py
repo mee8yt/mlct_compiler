@@ -31,11 +31,11 @@ class Builder:
         while node.type != NodeTokens.EOF:
             if node.type == NodeTokens.ACTIVATOR and not event:
                 event = True
-                if isinstance(node.other, dict):
+                if isinstance(node.other, dict) and len(node.other) != 0:
                     if list(node.other.keys())[0] == "channel":
-                        self.addUnit(Unit(node.type, node.variant, node.value, None, None, level, channel=node.other))
+                        self.addUnit(Unit(node.type, node.variant, node.value, None, None, level, **node.other))
                     elif list(node.other.keys())[0] == "delay":
-                        self.addUnit(Unit(node.type, node.variant, node.value, None, None, level, delay=node.other))
+                        self.addUnit(Unit(node.type, node.variant, node.value, None, None, level, **node.other))
                 else:
                     self.addUnit(Unit(node.type, node.variant, node.value, None, None, level))
                 self.next()
@@ -46,7 +46,7 @@ class Builder:
 
             elif event:
                 if self.getAccess(NodeTokens.ACTION):
-                    action = Unit(node.type, node.variant, node.value, None, None, level, selectionGroup=node.other)
+                    action = Unit(node.type, node.variant, node.value, None, None, level, **node.other)
                     _next = self.next()
                     if _next.type == NodeTokens.BRACE_VALUE:
                         action.brace = []
@@ -94,11 +94,13 @@ class Builder:
                 "variant": unit.variant,
                 "level": unit.level,
             }
+            if unit.variant == "":
+                block.pop("variant")
             if unit.brace is not None:
                 for param in unit.brace:
                     if param == "CONDITION_REVERSE":
                         block["condition_reverse"] = True
-                    else:
+                    elif param == "SELECTOR":
                         block["selector"] = param
             if unit.other is not None:
                 for param in unit.other.items():
@@ -109,7 +111,7 @@ class Builder:
             if unit.args is not None and unit.type != "GLOBAL_COMMENT":
                 argValue: any
                 args = {}
-                argsDefault = self.getVariantArgs(unit.variant)
+                argsDefault = self.getVariantArgs(unit.variant) if not unit.other.setdefault("nest", False) else self.getVariantArgs(unit.other["nest_variant"])
                 for key, arg in unit.args.items():
                     argAction = argsDefault[key]
                     if argAction["type"] == "value":

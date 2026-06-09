@@ -5,8 +5,8 @@ class Node:
         self.value = value
 
         self.other = {key:value for key, value in other.items() if value is not None}
-        if len(self.other) == 0:
-            self.other = None
+        # if len(self.other) == 0:
+        #     self.other = None
 
     def __str__(self):
         result = f"Node({self.type}"

@@ -38,7 +38,7 @@ class Value:
 
     def parse_primitive(self):
         token = self.params["token"]
-        shell = self.params["shell"]
+        shell = self.params["shell"] if len(self.params["shell"]) != 0 else None
         # Текст
         if token.type == LexerTokens.STRING:
             if (shell is None) or (shell in lang.custom["TEXT_SHELLS"]):

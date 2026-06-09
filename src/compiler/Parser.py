@@ -1,3 +1,5 @@
+from typing import Any
+
 from Config import *
 from src.compiler.Exceptions import *
 from src.compiler.Lexer import Lexer
@@ -35,12 +37,13 @@ class Parser:
 		isActivatorPlaced = False
 		isInlineFunctionStatement = False
 		isReturnableValue = False
+		isElifProcessing = False
 		returnableValue: Node
 		token = self.next()
 		while token.type != Tokens.EOF:
 			# Загрузка активатора
 			isCodeExpression = token.value in [*lang.custom["CODE_NAMES"].keys()]
-			if ((isActivatorPlaced is False) and (not isCodeExpression) and (token.type == TokensL.CODE)):
+			if (isActivatorPlaced is False) and (not isCodeExpression) and (token.type == TokensL.CODE):
 				isActivatorPlaced = True
 				ActivatorHandlerCustomName = self.get().value
 				handler = self.getHandlerByCustomName(ActivatorHandlerCustomName)
@@ -93,16 +96,24 @@ class Parser:
 				except AssertionError:
 					Error(e.ERROR, e.PARSE_ERROR, e.POSITION_ERROR, handler["customName"], comment=t.get("error.parser_error.block_not_action_condition", handler["customName"]), crashContent=self.nodes)
 				handlerName = pathLang[0]
-				if len(path) >= 2:
+				nested = False
+				nest_handler = None
+				nest_variant = None
+				if len(path) == 2:
 					variantName = pathLang[1]
 					variant: dict = pathObjects[1]
+				elif len(path) > 2:
+					variantName = pathLang[1]
+					variant: dict = pathObjects[1]
+					nested = True
 				else:                           # В основном актуально для "ELSE"
 					variantName = None
 					variant: None = None
-				other = None
-				if otherData is not None:     # Подгрузка условной выборки
-					other = otherData
-				node = Node(Tokens.ACTION, handlerName, variantName, selectionCondition=other)
+				if not isElifProcessing:
+					node = Node(Tokens.ACTION, handlerName, variantName, **otherData)
+				else:
+					node = Node(Tokens.ACTION, "ELSE", "", nest_handler=handlerName, nest_variant=variantName, nest=True)
+					# здесь nested не нужен, тк управление уже не у блока ELSE, а у птенца
 				self.nodes.append(node)
 				_next = self.get()
 				if _next.type == TokensL.OPEN_BRACE:                             # Загрузка аргументов из <...>
@@ -117,7 +128,7 @@ class Parser:
 					_next: Token = self.get()
 				# Разбор аргументов из (...)
 				if _next.type == TokensL.OPEN_PARENT and self.get(1).type != TokensL.CLOSE_PARENT:
-					variant_args = self.getVariantArgs(variant)
+					variant_args = self.getVariantArgs(variant) if not nested else self.getVariantArgs(pathObjects[3])
 					if len(variant_args) != 0:
 						argsAll = self.getArgsAliases(variant_args)
 						argsNames = list({key: None for key, val in variant_args.items()}.keys())
@@ -163,6 +174,12 @@ class Parser:
 				elif handler["type"] == "action":
 					self.eat(TokensL.SEMICOLON)
 					self.index -= 1
+				print(isElifProcessing)
+				if isElifProcessing:
+					if handler["type"] == "condition":
+						isElifProcessing = False
+					else:
+						Error(e.ERROR, e.PARSE_ERROR, e.SYNTAX_ERROR, f"{handler["customName"]}.{variant["customName"]}", handler["customName"])
 
 			# Загрузка вне-блочных выражений
 			elif token.type == TokensL.CODE and isCodeExpression:
@@ -263,7 +280,7 @@ class Parser:
 								  comment = t.get("error.parser_error.bad_expression_position.outside"), crashContent = self.nodes)
 
 					case "GLOBAL_COMMENT":
-						if isActivatorPlaced:
+						if not isActivatorPlaced:
 							self.eat(TokensL.OPEN_PARENT)
 							try:
 								assert self.get().type == TokensL.STRING
@@ -289,31 +306,16 @@ class Parser:
 							self.index -= 1
 						else:
 							Error(e.ERROR, e.PARSE_ERROR, e.EXPRESSION_ERROR, self.get(-1).value,
+								  comment=t.get("error.parser_error.bad_expression_position.outside"),
+								  crashContent=self.nodes)
+					case "ELSE_IF":
+						if isActivatorPlaced:
+							isElifProcessing = True
+							self.index -= 1
+						else:
+							Error(e.ERROR, e.PARSE_ERROR, e.EXPRESSION_ERROR, self.get(-1).value,
 								  comment=t.get("error.parser_error.bad_expression_position.inside"),
 								  crashContent=self.nodes)
-					#инлайн функции
-					# case "INLINE_FUNCTION":
-					# 	if isActivatorPlaced:                           #Вызов функции
-					# 		name = self.get().value
-					# 		self.eat(TokensL.CODE)
-					# 		self.eat(TokensL.OPEN_PARENT)
-					# 		self.eat(TokensL.CLOSE_PARENT)
-					# 		self.eat(TokensL.SEMICOLON)
-					# 		self.index -= 1
-					# 		func = self.loaded_inline_functions.get(name)
-					# 		if func is not None:
-					# 			self.nodes += func
-					# 		else:
-					# 			print("Неизвестная функция йоу")
-					# 	else:                                             #Создание функции
-					# 		isActivatorPlaced = True
-					# 		isInlineFunctionStatement = True
-					# 		inlineFunctionStartAt = len(self.nodes)
-					# 		name = self.get().value
-					# 		self.eat(TokensL.CODE)
-					# 		self.eat(TokensL.OPEN_PARENT)
-					# 		self.eat(TokensL.CLOSE_PARENT)
-					# 		self.eat(TokensL.OPEN_BRACE)
 					case "PASS":
 						if isActivatorPlaced:
 							self.eat(TokensL.SEMICOLON)
@@ -329,6 +331,9 @@ class Parser:
 				level -= 1
 				if level >= 0:
 					self.nodes.append(Node(Tokens.CLOSE_CONDITION_LEVEL))
+					if isElifProcessing:
+						isElifProcessing = False
+
 				else:
 					level = 0
 					isActivatorPlaced = False
@@ -379,7 +384,7 @@ class Parser:
 			if token.type == TokensL.CODE:
 				pathSplit.append(token.value)
 			token = self.next()
-		path: [str] = pathSplit
+		path: list[str] = pathSplit
 
 		# Обычный путь из двух элементов
 		def processPath(path_process):
@@ -391,30 +396,41 @@ class Parser:
 			thisHandler = self.getHandlerByCustomName(path_process[0])
 			result_data.append(thisHandler[1])
 			result_tokenized.append(thisHandler[0])
-			if len(path_process) == 2:
+			if len(path_process) == 2 and thisHandler[1]:
 				result_original.append(path_process[1])
 				thisVariant = self.getVariantByCustomName(thisHandler[0], path_process[1])
 				result_data.append(thisVariant[1])
 				result_tokenized.append(thisVariant[0])
 
-			return path_process, result_tokenized, result_data, None
+			return path_process, result_tokenized, result_data, {}
 
 		handlerCustomName = path[0]
 		handler = self.getHandlerByCustomName(handlerCustomName)
 		handlerName = handler[0]
 		if "SELECT_OBJECT" == handlerName:       # Обработка пути выборки
-			if path[1] in lang.custom["SELECT_OBJECT_PATH_VARIANTS"]:
-				if len(path) == 4:
-					selectionObject = lang.custom["SELECT_OBJECT_PATH_VARIANTS"][path[1]]   # Получаем второй элемент из языка (player -> PLAYER ...)
-					selectionConditionHandler = self.getHandlerByCustomName(path[2])
-					selectionConditionHandlerName = selectionConditionHandler[0]        # Получаем ориг имя хендлера условия (ifPlayer -> IF_PLAYER)
-					conditionVariantName = self.getVariantByCustomName(selectionConditionHandlerName, path[3])[0]  # Получаем вариант условия (nameEquals -> playerNameEquals)
-					selectionVariantName =  selectionConditionHandlerName + "_" + conditionVariantName      # Получаем развёрнутый путь из ключей (select.player.ifPlayer.nameEquals -> IF_PLAYER_PLAYER_NAME)
-					selectionVariant = lang.variants[selectionVariantName]         # Получаем кастом нейм развёрнутого ключа (IF_PLAYER_PLAYER_NAME_EQUALS -> playerNameEquals)
-					return pathSplit, ["SELECT_OBJECT", selectionVariantName], [self.getHandlerByCustomName(pathSplit[0])[1], selectionVariant], selectionObject
-				else:
-					Error(e.ERROR, e.PARSE_ERROR, e.POSITION_ERROR, "SELECT_OBJECT",
-						  comment=t.get("error.parser_error.conditional_selection_error"), crashContent=self.nodes)
+			if len(path) == 4:
+				selectionVariant = self.getVariantByCustomName("SELECT_OBJECT", path[1])
+				nestedHandler = self.getHandlerByCustomName(path[2])
+				nestedVariant = self.getVariantByCustomName(nestedHandler[0], path[3])
+
+				# selectionObject = lang.custom["SELECT_OBJECT_PATH_VARIANTS"][path[1]]   # Получаем второй элемент из языка (player -> PLAYER ...)
+				# selectionConditionHandler = self.getHandlerByCustomName(path[2])
+				# selectionConditionHandlerName = selectionConditionHandler[0]        # Получаем ориг имя хендлера условия (ifPlayer -> IF_PLAYER)
+				# conditionVariantName = self.getVariantByCustomName(selectionConditionHandlerName, path[3])[0]  # Получаем вариант условия (nameEquals -> playerNameEquals)
+				# selectionVariantName =  selectionConditionHandlerName + "_" + conditionVariantName      # Получаем развёрнутый путь из ключей (select.player.ifPlayer.nameEquals -> IF_PLAYER_PLAYER_NAME)
+				# selectionVariant = lang.variants[selectionVariantName]         # Получаем кастом нейм развёрнутого ключа (IF_PLAYER_PLAYER_NAME_EQUALS -> playerNameEquals)
+				selectionObject = {
+					"nest": True,
+					"nest_handler": nestedHandler[0],
+					"nest_variant": nestedVariant[0],
+				}
+				pathObjects = [
+					handler[1],
+					selectionVariant[1],
+					nestedHandler[1],
+					nestedVariant[1],
+				]
+				return pathSplit, ["SELECT_OBJECT", selectionVariant[0]], pathObjects, selectionObject
 			else:
 				return processPath(path)
 		else:
@@ -445,13 +461,16 @@ class Parser:
 					pack[alias] = arg
 		return pack
 
-	def getHandlerByCustomName(self, customName) -> list:
+	def getHandlerByCustomName(self, customName, throw_exception=False) -> list:
 		self.null()
 		try:
 			return list(next(([key, value] for key, value in lang.handlers.items() if value["customName"] == customName)))
-		except StopIteration:
-			Error(e.ERROR, e.PARSE_ERROR, e.NAME_DEFINE_ERROR, customName,
-				  comment=t.get("error.parser_error.handler_not_found", customName), crashContent=self.nodes)
+		except StopIteration as ex:
+			if not throw_exception:
+				Error(e.ERROR, e.PARSE_ERROR, e.NAME_DEFINE_ERROR, customName,
+					  comment=t.get("error.parser_error.handler_not_found", customName), crashContent=self.nodes)
+			else:
+				raise ex
 
 	def getVariantByCustomName(self, handler: str = None, name: str = None) -> list:
 		self.null()
@@ -644,7 +663,7 @@ class Parser:
 	@staticmethod
 	def toNameArgs(nodes: list[Node], names: list[str], aliases=None):
 		if aliases is None:
-			aliases:dict[str, any] = {}
+			aliases:dict[str, Any] = {}
 		result: list[Node] = []
 		names_source = names.copy()
 		if isinstance(aliases, dict) and len(aliases) == 0:
@@ -701,7 +720,7 @@ class Parser:
 	def parsePrimitiveValue(node: Node) -> Value:
 		shell = node.other
 		token = node.value
-		if not shell is None:
+		if not len(shell) == 0:
 			shell = shell["shell"].value
 		return Value(ValueTypes.PRIMITIVE, shell=shell, token=token)
 

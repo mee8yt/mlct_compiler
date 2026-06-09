@@ -3097,12 +3097,20 @@
     ],
     "SELECT_OBJECT": [
         {
+            "name": "EVENT_TARGET",
+            "customName": "eventTarget"
+        },
+        {
             "name": "DEFAULT_PLAYER",
             "customName": "default"
         },
         {
             "name": "DEFAULT_ENTITY",
             "customName": "defaultEntity"
+        },
+        {
+            "name": "TARGET_BY_UUID",
+            "customName": "byUuid"
         },
         {
             "name": "RANDOM_PLAYER",
@@ -3133,240 +3141,97 @@
             "customName": "lastMob"
         },
         {
-            "name": "RANDOMLY_FILTER_SELECTION",
-            "customName": "randomFilter",
+            "name": "LAST_SPAWNED_ENITTY",
+            "customName": "lastEntity"
+        },
+        {
+            "name": "PLAYER_BY_CONDITION",
+            "customName": "player",
+            "nested": true
+        },
+        {
+            "name": "MOD_BY_CONDITION",
+            "customName": "mob",
+            "nested": true
+        },
+        {
+            "name": "ENTITY_BY_CONDITION",
+            "customName": "entity",
+            "nested": true
+        },
+        {
+            "name": "ADD_RANDOM_PLAYER",
+            "customName": "randomPlayer"
+        },
+        {
+            "name": "ADD_RANDOM_MOB",
+            "customName": "randomMob"
+        },
+        {
+            "name": "ADD_RANDOM_ENTITY",
+            "customName": "randomEntity"
+        },
+        {
+            "name": "ADD_ALL_PLAYERS",
+            "customName": "all"
+        },
+        {
+            "name": "ADD_ALL_MOBS",
+            "customName": "allMobs"
+        },
+        {
+            "name": "ADD_ALL_ENTITIES",
+            "customName": "allEntity"
+        },
+        {
+            "name": "ADD_LAST_SPAWNED_ENITTY",
+            "customName": "lastEntity"
+        },
+        {
+            "name": "ADD_LAST_SPAWNED_MOB",
+            "customName": "lastMob"
+        },
+        {
+            "name": "ADD_MOD_BY_CONDITION",
+            "customName": "addMob",
+            "nested": true
+        },
+        {
+            "name": "ADD_ENTITY_BY_CONDITION",
+            "customName": "addEntity",
+            "nested": true
+        },
+        {
+            "name": "ADD_PLAYER_BY_CONDITION",
+            "customName": "addPlayer",
+            "nested": true
+        },
+        {
+            "name": "FILTER_BY_CONDITION",
+            "customName": "filter",
+            "nested": true
+        },
+        {
+            "name": "FILTER_RANDOMLY",
+            "customName": "random",
             "args": {
                 "number": {"type": "value"}
             }
         },
         {
-            "name": "IF_VARIABLE_VAlUE_EQUALS",
-            "customName": "equals",
-            "parent": "VAlUE_EQUALS"
+            "name": "INVERT_SELECTION",
+            "customName": "invert"
         },
         {
-            "name": "IF_VARIABLE_VARIABLE_NOT_EQUALS",
-            "customName": "notEquals",
-            "parent": "VARIABLE_NOT_EQUALS"
-        },
-        {
-            "name": "IF_VARIABLE_COMPARE_NUMBER",
-            "customName": "compareNumber",
-            "parent": "COMPARE_NUMBER"
-        },
-        {
-            "name": "IF_VARIABLE_COMPARE_INTERVAL",
-            "customName": "compareInterval",
-            "parent": "COMPARE_INTERVAL"
-        },
-        {
-            "name": "IF_VARIABLE_TEXT_EQUALS",
-            "customName": "textEquals",
-            "parent": "TEXT_EQUALS"
-        },
-        {
-            "name": "IF_VARIABLE_TEXT_CONTAINS",
-            "customName": "textContains",
-            "parent": "TEXT_CONTAINS"
-        },
-        {
-            "name": "IF_VARIABLE_VARIABLE_EXISTS",
-            "customName": "exists",
-            "parent": "VARIABLE_EXISTS"
-        },
-        {
-            "name": "IF_VARIABLE_LOCATION_IN_REGION",
-            "customName": "locationInRegion",
-            "parent": "LOCATION_IN_REGION"
-        },
-        {
-            "name": "IF_VARIABLE_TEXT_START_WITH",
-            "customName": "textStartWith",
-            "parent": "TEXT_START_WITH"
-        },
-        {
-            "name": "IF_VARIABLE_TEXT_END_WITH",
-            "customName": "textEndWith",
-            "parent": "TEXT_END_WITH"
-        },
-        {
-            "name": "IF_PLAYER_PLAYER_NAME_EQUALS",
-            "customName": "playerNameEquals",
-            "parent": "PLAYER_NAME_EQUALS"
-        },
-        {
-            "name": "IF_ENTITY_ENTITY_TYPE_EQUALS",
-            "customName": "typeEquals",
-            "parent": "ENTITY_TYPE_EQUALS"
-        },
-        {
-            "name": "IF_ENTITY_ENTITY_NAME_EQUALS",
-            "customName": "nameEquals",
-            "parent": "ENTITY_NAME_EQUALS"
-        },
-        {
-            "name": "IF_ENTITY_ENTITY_STAND_ON_BLOCK",
-            "customName": "standOnBlock",
-            "parent": "ENTITY_STAND_ON_BLOCK"
-        },
-        {
-            "name": "IF_ENTITY_ENTITY_NEAR_LOCATION",
-            "customName": "nearLocation",
-            "parent": "ENTITY_NEAR_LOCATION"
-        },
-        {
-            "name": "IF_ENTITY_ENTITY_IS_MOB",
-            "customName": "isMob"
-        },
-        {
-            "name": "IF_ENTITY_ENTITY_IS_NPC",
-            "customName": "isNpc"
-        },
-        {
-            "name": "IF_ENTITY_ENTITY_IS_PROJECTILE",
-            "customName": "isProjectile"
-        },
-        {
-            "name": "IF_ENTITY_ENTITY_HAS_POTION_EFFECT",
-            "customName": "hasPotionEffect",
-            "parent": "ENTITY_HAS_POTION_EFFECT"
-        },
-        {
-            "name": "IF_PLAYER_PLAYER_NAME_EQUALS",
-            "customName": "nameEquals",
-            "parent": "PLAYER_NAME_EQUALS"
-        },
-        {
-            "name": "IF_PLAYER_PLAYER_MESSAGE_EQUALS",
-            "customName": "messageEquals",
-            "parent": "PLAYER_MESSAGE_EQUALS"
-        },
-        {
-            "name": "IF_PLAYER_INTERACTION_TYPE",
-            "customName": "interactionType",
-            "parent": "INTERACTION_TYPE"
-        },
-        {
-            "name": "IF_PLAYER_HAND_USED_EQUALS",
-            "customName": "handUsedEquals",
-            "parent": "HAND_USED_EQUALS"
-        },
-        {
-            "name": "IF_PLAYER_HAS_GOLD_TRANSACTION",
-            "customName": "hasGoldTransaction",
-            "parent": "HAS_GOLD_TRANSACTION"
-        },
-        {
-            "name": "IF_PLAYER_GAMEMODE_EQUALS",
-            "customName": "gamemodeEquals",
-            "parent": "GAMEMODE_EQUALS"
-        },
-        {
-            "name": "IF_PLAYER_HAVE_PERMISSIONS",
-            "customName": "havePermissions",
-            "parent": "HAVE_PERMISSIONS"
-        },
-        {
-            "name": "IF_PLAYER_HOLDING_ITEM",
-            "customName": "holdingItem",
-            "parent": "HOLDING_ITEM"
-        },
-        {
-            "name": "IF_PLAYER_HAS_ITEM",
-            "customName": "hasItem",
-            "parent": "HAS_ITEM"
-        },
-        {
-            "name": "IF_PLAYER_WEARING_ITEM",
-            "customName": "wearingItem",
-            "parent": "WEARING_ITEM"
-        },
-        {
-            "name": "IF_PLAYER_ITEM_EQUALS",
-            "customName": "itemEquals",
-            "parent": "ITEM_EQUALS"
-        },
-        {
-            "name": "IF_PLAYER_ITEM_IN_CURSOR_EQUALS",
-            "customName": "itemInCursorEquals",
-            "parent": "ITEM_IN_CURSOR_EQUALS"
-        },
-        {
-            "name": "IF_PLAYER_ITEM_HAS_DELAY",
-            "customName": "itemHasDelay",
-            "parent": "ITEM_HAS_DELAY"
-        },
-        {
-            "name": "IF_PLAYER_CLICK_TYPE",
-            "customName": "clickType",
-            "parent": "CLICK_TYPE"
-        },
-        {
-            "name": "IF_PLAYER_CLICKED_SLOT_EQUALS",
-            "customName": "clickedSlotEquals",
-            "parent": "CLICKED_SLOT_EQUALS"
-        },
-        {
-            "name": "IF_PLAYER_HOTBAR_SLOT_EQUALS",
-            "customName": "hotbarSlotEquals",
-            "parent": "HOTBAR_SLOT_EQUALS"
-        },
-        {
-            "name": "IF_PLAYER_OPEN_INVENTORY_NAME_EQUALS",
-            "customName": "openInventoryNameEquals",
-            "parent": "OPEN_INVENTORY_NAME_EQUALS"
-        },
-        {
-            "name": "IF_PLAYER_INVENTORY_FULL",
-            "customName": "inventoryFull"
-        },
-        {
-            "name": "IF_PLAYER_LOOK_AT_BLOCK",
-            "customName": "lookAtBlock",
-            "parent": "LOOK_AT_BLOCK"
-        },
-        {
-            "name": "IF_PLAYER_STAND_ON_BLOCK",
-            "customName": "standOnBlock",
-            "parent": "STAND_ON_BLOCK"
-        },
-        {
-            "name": "IF_PLAYER_PLAYER_NEAR_LOCATION",
-            "customName": "nearLocation",
-            "parent": "PLAYER_NEAR_LOCATION"
-        },
-        {
-            "name": "IF_PLAYER_BLOCK_EQUALS",
-            "customName": "blockEquals",
-            "parent": "BLOCK_EQUALS"
-        },
-        {
-            "name": "IF_PLAYER_IS_SNEAKING",
-            "customName": "isSneaking"
-        },
-        {
-            "name": "IF_PLAYER_IS_BLOCKING",
-            "customName": "isBlocking"
-        },
-        {
-            "name": "IF_PLAYER_IS_GLIDING",
-            "customName": "isGliding"
-        },
-        {
-            "name": "IF_PLAYER_IS_SPRINTING",
-            "customName": "isSprinting"
-        },
-        {
-            "name": "IF_PLAYER_IS_FLYING",
-            "customName": "isFlying"
-        },
-        {
-            "name": "IF_PLAYER_IS_SWIMMING",
-            "customName": "isSwimming"
-        },
-        {
-            "name": "IS_LIKED",
-            "customName": "isLiked"
+            "name": "FILTER_BY_DISTANCE",
+            "customName": "filterByDistance",
+            "args": {
+                "location": {"type": "value"},
+                "number1": {"type": "value", "aliases": ["radius", "distance"]},
+                "number2": {"type": "value", "aliases": ["limit", "max"]},
+                "switch1": {"type": "switch", "aliases": ["ignore_y", "y"], "states": [["ignore", "true"], ["consider", "false"]]},
+                "switch2": {"type": "switch", "aliases": ["type", "mode"], "states": ["near", "far"]}
+            }
         }
     ],
     "CUSTOM": [
@@ -3381,15 +3246,19 @@
                 "GLOBAL_COMMENT": "comment",
                 "INLINE_FUNCTION": "inline",
                 "IMPORT_MODULE": "import",
-                "LOAD_MODULE_TO_END": "end"
+                "LOAD_MODULE_TO_END": "end",
+                "ELSE_IF": "elif"
             }
         },
         {
             "name": "SELECT_OBJECT_PATH_VARIANTS",
             "values": {
-                "PLAYER": "player",
-                "ENTITY": "entity",
-                "MOB": "mob"
+                "PLAYER_BY_CONDITION": "player",
+                "ENTITY_BY_CONDITION": "entity",
+                "MOB_BY_CONDITION": "mob",
+                "ADD_PLAYER_BY_CONDITION": "addPlayer",
+                "ADD_ENTITY_BY_CONDITION": "addEntity",
+                "ADD_MOB_BY_CONDITION": "addMob"
             }
         },
         {
@@ -3490,7 +3359,7 @@
                 "GET_LOCALE_OF_PLAYER": "langClient",
                 "GET_LANGUAGE_OF_PLAYER": "langServer",
                 "GET_VERSION_OF_PLAYER": "version",
-                "HITBOX_WIDTH": "hithoxWidth",
+                "HITBOX_WIDTH": "hitboxWidth",
                 "HITBOX_HEIGHT": "hitboxHeight",
                 "HITBOX_LENGTH": "hitboxLength",
                 "CURRENT_FALL_DISTANCE": "fallDistance",

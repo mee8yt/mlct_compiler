@@ -6,9 +6,10 @@ class Unit:
         self.brace = braceParams
         self.args = args
         self.level = level
-        self.other = {key:list(elem.items())[0][1] for key, elem in other.items() if elem is not None}
-        if len(self.other) == 0:
-            self.other = None
+        self.other = other.copy() #{key:list(elem.items())[0][1] for key, elem in other.items() if elem is not None}
+        print(other)
+        # if len(self.other) == 0:
+        #     self.other = None
 
     def __str__(self):
         result = f"Unit({self.type}, {self.handler}, {self.variant}, level={self.level}"

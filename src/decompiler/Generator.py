@@ -1,3 +1,4 @@
+from src.decompiler.Token import Token
 from src.decompiler.Lexer import Lexer as Tokens
 
 class Generator:
@@ -39,7 +40,7 @@ class Generator:
 			self.new_line = " "
 
 	def generate(self):
-		self.result = f"// File decompiled from {len(self.tokens)} tokens to legacy code\n// Файл декомпилирован из {len(self.tokens)} токенов в легаси код\n\n"
+		self.result = f"// File decompiled from {len(self.tokens)} tokens\n// Файл декомпилирован из {len(self.tokens)} токенов\n\n"
 		for token in self.tokens:
 			if token.type == Tokens.OPEN_LINE:
 				self.level = 1
