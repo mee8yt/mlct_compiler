@@ -3239,6 +3239,7 @@
             "name": "CODE_NAMES",
             "values": {
 	            "NULL_POINTER": "null",
+                "ELSE_IF": "elif",
                 "PASS": "pass",
                 "ENVIRONMENT_SHELL": "env",
                 "CREATE_VARIABLE": "var",
@@ -3246,8 +3247,7 @@
                 "GLOBAL_COMMENT": "comment",
                 "INLINE_FUNCTION": "inline",
                 "IMPORT_MODULE": "import",
-                "LOAD_MODULE_TO_END": "end",
-                "ELSE_IF": "elif"
+                "LOAD_MODULE_TO_END": "end"
             }
         },
         {

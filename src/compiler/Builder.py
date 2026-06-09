@@ -49,10 +49,11 @@ class Builder:
                     action = Unit(node.type, node.variant, node.value, None, None, level, **node.other)
                     _next = self.next()
                     if _next.type == NodeTokens.BRACE_VALUE:
-                        action.brace = []
+                        brace = []
                         while self.getAccess(NodeTokens.BRACE_VALUE):
-                            action.brace.append(_next.value)
+                            brace.append(_next.value)
                             _next = self.next()
+                        action.brace = brace.copy()
                     if _next.type == NodeTokens.ARGUMENT:
                         args = {}
                         while self.getAccess(NodeTokens.ARGUMENT):
@@ -100,7 +101,7 @@ class Builder:
                 for param in unit.brace:
                     if param == "CONDITION_REVERSE":
                         block["condition_reverse"] = True
-                    elif param == "SELECTOR":
+                    else:
                         block["selector"] = param
             if unit.other is not None:
                 for param in unit.other.items():

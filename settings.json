@@ -1,7 +1,7 @@
 {
 	"language": "ru",
 	"ask_file_name": false,
-	"default_file_name": "C:\\Users\\admin\\Desktop\\output\\test.json",
+	"default_file_name": "test.mlct",
 	"result_tab_spaces": "\t",
 	"send_debug_to_console": false,
 	"write_debug_to_logs": true,

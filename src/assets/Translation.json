@@ -32,8 +32,8 @@
         "pl": "Kompilacja jest zakończona"
     },
     "mlct.done_1": {
-        "ru": "Готово",
-        "en": "Done"
+        "ru": "Декомпиляция завершена",
+        "en": "Decompilation done"
     },
     "mlct.done_2": {
         "ru": "Нажми ENTER для завершения",
