@@ -4,7 +4,7 @@ from src.utils.ColorUtil import Color
 from src.utils.TranslateUtil import Translator as t
 
 class Error:
-    def __init__(self, type: str, executor: ErrorType, error: ErrorType, value, *args, comment: str = None, crashContent: list = None):
+    def __init__(self, type: str, executor: str, error: str, value, *args, comment: str = None, crashContent: list = None):
         self.type: str = type
         self.executor = executor
         self.error = error

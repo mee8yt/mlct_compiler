@@ -2924,8 +2924,8 @@
             }
         },
         {
-            "name": "HAS_ITEM",
-            "customName": "hasItem",
+            "name": "HAS_ITEMS",
+            "customName": "hasItems",
             "args": {
                 "items": {"type": "value", "listed": true, "max": 36},
                 "switch": {"type": "switch", "aliases": ["mode"], "states": ["any", "all"]}
@@ -2947,7 +2947,7 @@
             }
         },
         {
-            "name": "ITEM_EQUALS",
+            "name": "PLAYER_EVENT_ITEM_EQUALS",
             "customName": "itemEquals",
             "args": {
                 "items": {"type": "value", "listed": true, "max": 27},
@@ -3251,14 +3251,15 @@
             }
         },
         {
-            "name": "SELECT_OBJECT_PATH_VARIANTS",
+            "name": "SELECT_OBJECT_SUPPORTS_HANDLERS",
             "values": {
-                "PLAYER_BY_CONDITION": "player",
-                "ENTITY_BY_CONDITION": "entity",
-                "MOB_BY_CONDITION": "mob",
-                "ADD_PLAYER_BY_CONDITION": "addPlayer",
-                "ADD_ENTITY_BY_CONDITION": "addEntity",
-                "ADD_MOB_BY_CONDITION": "addMob"
+                "PLAYER_BY_CONDITION": ["IF_PLAYER", "IF_VARIABLE"],
+                "ENTITY_BY_CONDITION": ["IF_ENTITY", "IF_VARIABLE"],
+                "MOB_BY_CONDITION": ["IF_ENTITY", "IF_VARIABLE"],
+                "ADD_PLAYER_BY_CONDITION": ["IF_PLAYER", "IF_VARIABLE"],
+                "ADD_ENTITY_BY_CONDITION": ["IF_ENTITY", "IF_VARIABLE"],
+                "ADD_MOB_BY_CONDITION": ["IF_ENTITY", "IF_VARIABLE"],
+                "FILTER_BY_CONDITION": ["IF_PLAYER","IF_ENTITY", "IF_VARIABLE", "IF_GAME"]
             }
         },
         {
@@ -3293,14 +3294,61 @@
             "values":
             {
                 "CONDITION_REVERSE": "not",
-                "SELECTION_SELECTED": "selected",
-                "SELECTION_DEFAULT": "default",
+                "SELECTION_CURRENT": "selected",
+                "SELECTION_DEFAULT_PLAYER": "default",
+                "SELECTION_DEFAULT_ENTITY": "defaultEntity",
                 "SELECTION_RANDOM_PLAYER": "random",
+                "SELECTION_RANDOM_ENTITY": "randomEntity",
                 "SELECTION_ALL_PLAYERS": "all",
+                "SELECTION_ALL_MOBS": "allMobs",
+                "SELECTION_ALL_ENTITIES": "allEntities",
+                "SELECTION_LAST_ENTITY": "lastSpawned",
                 "SELECTION_KILLER": "killer",
-                "SELECTION_DAMAGER": "damage",
+                "SELECTION_DAMAGER": "damager",
                 "SELECTION_SHOOTER": "shooter",
+                "SELECTION_PROJECTILE": "projectile",
                 "SELECTION_VICTIM": "victim"
+            }
+        },
+        {
+            "name": "BRACE_SUPPORTS",
+            "values": {
+                "PLAYER_ACTION": [
+                    "SELECTION_CURRENT",
+                    "SELECTION_DEFAULT",
+                    "SELECTION_RANDOM_PLAYER",
+                    "SELECTION_ALL_PLAYERS",
+                    "SELECTION_KILLER",
+                    "SELECTION_DAMAGER",
+                    "SELECTION_SHOOTER",
+                    "SELECTION_VICTIM"
+                ],
+                "IF_PLAYER": [
+                    "CONDITION_REVERSE",
+                    "SELECTION_CURRENT",
+                    "SELECTION_DEFAULT",
+                    "SELECTION_RANDOM_PLAYER",
+                    "SELECTION_ALL_PLAYERS",
+                    "SELECTION_KILLER",
+                    "SELECTION_DAMAGER",
+                    "SELECTION_SHOOTER",
+                    "SELECTION_VICTIM"
+                ],
+                "IF_ENTITY": [
+                    "CONDITION_REVERSE",
+                    "SELECTION_CURRENT",
+                    "SELECTION_DEFAULT",
+                    "SELECTION_DEFAULT_ENTITY",
+                    "SELECTION_KILLER",
+                    "SELECTION_DAMAGER",
+                    "SELECTION_SHOOTER",
+                    "SELECTION_PROJECTILE",
+                    "SELECTION_VICTIM",
+                    "SELECTION_RANDOM_ENTITY",
+                    "SELECTION_ALL_MOBS",
+                    "SELECTION_ALL_ENTITIES",
+                    "SELECTION_LAST_ENTITY"
+                ]
             }
         },
         {

@@ -63,7 +63,7 @@ def setup():
         print(f"Error: {e}")
 
     with open(bat_path, "w", encoding="ASCII") as f:
-        f.write(f"@echo off\n{python_exe} \"{mlct_path}\Main.py\" \\\"%1\\\"")
+        f.write(f"@echo off\n{python_exe} \"{mlct_path}\\Main.py\" \\\"%1\\\"")
 
     input("\nPress ENTER to exit")
 

@@ -46,7 +46,10 @@ class Lang:
         for value in self.file["CUSTOM"]:
             name = value.pop("name")
             # Меняем местами пользовательское имя и внешнее ммя
-            values = {customName: name for name, customName in value["values"].items()}
+            if isinstance(list(value["values"].items())[0][1], list) or isinstance(list(value["values"].items())[0][1], dict):
+                values = value["values"]
+            else:
+                values = {customName: name for name, customName in value["values"].items()}
             self.custom[name] = values
 
     def initVariant(self, handler):
@@ -74,4 +77,5 @@ class Lang:
 
         if name is None:
             return [handlers(), variants(), customs(), env()]
+        return None
 

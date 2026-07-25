@@ -112,7 +112,7 @@ class Parser:
 				if not isElifProcessing:
 					node = Node(Tokens.ACTION, handlerName, variantName, **otherData)
 				else:
-					node = Node(Tokens.ACTION, "ELSE", "", nest_handler=handlerName, nest_variant=variantName, nest=True)
+					node = Node(Tokens.ACTION, "ELSE", None, nest_handler=handlerName, nest_variant=variantName, nest=True)
 					# здесь nested не нужен, тк управление уже не у блока ELSE, а у птенца
 				self.nodes.append(node)
 				_next = self.get()
@@ -122,9 +122,16 @@ class Parser:
 						try:
 							arg = lang.custom["BRACE_PARAMS"][arg]
 						except KeyError:
-							Error(e.WARNING, e.PARSE_ERROR, e.POSITION_ERROR, variant["customName"], comment=t.get("error.parser_error.unknown_block_params", arg),crashContent=self.nodes)
+							Error(e.ERROR, e.PARSE_ERROR, e.POSITION_ERROR, variant["customName"], comment=t.get("error.parser_error.unknown_block_params", arg),crashContent=self.nodes)
 						else:
-							self.nodes.append(Node(Tokens.BRACE_VALUE, value=arg))
+							try:
+								assert arg in lang.custom["BRACE_SUPPORTS"][handlerName]
+							except (KeyError, AssertionError):
+								Error(e.WARNING, e.PARSE_ERROR, e.POSITION_ERROR, variant["customName"],
+								      comment=t.get("error.parser_error.unknown_block_params", arg),
+								      crashContent=self.nodes)
+							else:
+								self.nodes.append(Node(Tokens.BRACE_VALUE, value=arg))
 					_next: Token = self.get()
 				# Разбор аргументов из (...)
 				if _next.type == TokensL.OPEN_PARENT and self.get(1).type != TokensL.CLOSE_PARENT:
@@ -174,7 +181,6 @@ class Parser:
 				elif handler["type"] == "action":
 					self.eat(TokensL.SEMICOLON)
 					self.index -= 1
-				print(isElifProcessing)
 				if isElifProcessing:
 					if handler["type"] == "condition":
 						isElifProcessing = False
@@ -413,7 +419,7 @@ class Parser:
 				nestedHandler = self.getHandlerByCustomName(path[2])
 				nestedVariant = self.getVariantByCustomName(nestedHandler[0], path[3])
 
-				# selectionObject = lang.custom["SELECT_OBJECT_PATH_VARIANTS"][path[1]]   # Получаем второй элемент из языка (player -> PLAYER ...)
+				# selectionObject = lang.custom["SELECT_OBJECT_PATH_VARIANTS"][path[1]]  # Получаем второй элемент из языка (player -> PLAYER ...)
 				# selectionConditionHandler = self.getHandlerByCustomName(path[2])
 				# selectionConditionHandlerName = selectionConditionHandler[0]        # Получаем ориг имя хендлера условия (ifPlayer -> IF_PLAYER)
 				# conditionVariantName = self.getVariantByCustomName(selectionConditionHandlerName, path[3])[0]  # Получаем вариант условия (nameEquals -> playerNameEquals)
@@ -430,6 +436,8 @@ class Parser:
 					nestedHandler[1],
 					nestedVariant[1],
 				]
+				if not nestedHandler[0] in lang.custom["SELECT_OBJECT_SUPPORTS_HANDLERS"][selectionVariant[0]]:
+					Error(e.ERROR, e.PARSE_ERROR, e.SYNTAX_ERROR, f"{pathSplit[0]}.{pathSplit[1]}.{pathSplit[2]}", pathObjects)
 				return pathSplit, ["SELECT_OBJECT", selectionVariant[0]], pathObjects, selectionObject
 			else:
 				return processPath(path)

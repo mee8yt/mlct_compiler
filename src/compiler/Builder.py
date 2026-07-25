@@ -1,3 +1,5 @@
+from typing import Any
+
 from src.compiler.Node import Node
 from src.compiler.Unit import Unit
 from src.compiler.Token import Token
@@ -90,7 +92,6 @@ class Builder:
                     self.result.append(actionStack)
                     actionStack = []
             block = {
-                "type": "block",
                 "handler": unit.handler,
                 "variant": unit.variant,
                 "level": unit.level,
@@ -110,7 +111,7 @@ class Builder:
                     block[key] = val
 
             if unit.args is not None and unit.type != "GLOBAL_COMMENT":
-                argValue: any
+                argValue: Any
                 args = {}
                 argsDefault = self.getVariantArgs(unit.variant) if not unit.other.setdefault("nest", False) else self.getVariantArgs(unit.other["nest_variant"])
                 for key, arg in unit.args.items():
