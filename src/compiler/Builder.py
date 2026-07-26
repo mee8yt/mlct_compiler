@@ -145,7 +145,7 @@ class Builder:
                             if len(arg) > 1:
                                 Error(e.WARNING, e.BUILD_ERROR, e.ARGUMENT_ERROR, arg,
                                       comment=t.get("error.build_error.argument_error.so_many_values", key, unit.handler, unit.variant, len(arg), 1), crashContent=self.reduced+self.result)
-                        elif arg[0].kind in [ValueTypes.STRING, ValueTypes.VARIABLE]:
+                        elif arg[0].kind in [ValueTypes.TEXT, ValueTypes.VARIABLE]:
                             argValue: None = None
                             arg[0].value = arg[0].value.lower().replace("§r", "")
                             argSwitchStatuses: list = argAction.get("states")
@@ -165,7 +165,10 @@ class Builder:
                                 Error(e.ERROR, e.BUILD_ERROR, e.VALUE_ERROR, arg,
                                       comment=t.get("error.build_error.argument_error.unknown_switch_state", key, arg[0].value,),
                                       crashContent=self.reduced + self.result)
-                            args[key] = argValue
+                            args[key] = {
+                                "type": "switch",
+                                "value": argValue
+                            }
                     else:
                         Error(e.ERROR, e.BUILD_ERROR, e.BUILD_ERROR, None, crashContent=self.reduced+self.result)
                 if len(args) != 0:

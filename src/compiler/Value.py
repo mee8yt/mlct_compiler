@@ -64,7 +64,7 @@ class Value:
 
     @staticmethod
     def stringValue(shell, string):
-        _type = Types.STRING
+        _type = Types.TEXT
         if shell is None:
             string = "&r" + string
             string = string.replace("&", "§")
@@ -297,8 +297,8 @@ fabrics = \
     "ITEM": {
         "handler": Value.itemValue,
         "args": {
-            "id": ValueTypes.STRING,
-            "name": ValueTypes.STRING,
+            "id": ValueTypes.TEXT,
+            "name": ValueTypes.TEXT,
             "lore": [any],
             "count": ValueTypes.NUMBER,
             "damage": ValueTypes.NUMBER
@@ -328,21 +328,22 @@ fabrics = \
     "GAME_VALUE": {
         "handler": Value.gameValue,
         "args": {
-            "value": any
+            "value": any,
+            "selection": ValueTypes.TEXT
         },
         "required": ["value"]
     },
     "PARTICLE": {
         "handler": Value.particleValue,
         "args": {
-            "particle": ValueTypes.STRING,
+            "particle": ValueTypes.TEXT,
         },
         "required": ["particle"]
     },
     "POTION": {
         "handler": Value.potionValue,
         "args": {
-            "potion": ValueTypes.STRING,
+            "potion": ValueTypes.TEXT,
             "duration": ValueTypes.NUMBER,
             "level": ValueTypes.NUMBER
         },

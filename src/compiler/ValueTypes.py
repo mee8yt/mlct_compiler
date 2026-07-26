@@ -1,5 +1,5 @@
 class ValueTypes:
-    STRING = "STRING"
+    TEXT = "TEXT"
     TEXT_COMPONENT = "TEXT_COMPONENT"
     ARRAY = "ARRAY"
     NUMBER = "NUMBER"
