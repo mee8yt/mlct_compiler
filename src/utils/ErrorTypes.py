@@ -22,6 +22,7 @@ class ErrorTypes:
     ARGUMENT_ERROR = "ArgError"
     VALUE_ERROR = "ValueError"
     NAME_DEFINE_ERROR = "LangNameDefineError"
+    NAME_DEPRECATED = "LangNameDeprecatedError"
     EXPRESSION_ERROR = "ExpressionError"
     MODULE_ERROR = "ModuleError"
     INVALID_COMMENTARY = "InvalidCommentary"

@@ -254,7 +254,14 @@ class Value:
         name: str = value["value"][0].value
         if name.startswith("§r"):
             name = name.replace("§r", "", 1)
+        selection: str = value.get("selection")
+        if selection is None:
+            selection = "CURRENT"
+        else:
+            selection = selection[0].value.replace("§r", "", 1)
+            selection = Value.getFromCustom(selection, "GAME_VALUE_SELECTIONS")
         value["value"] = Value.getFromCustom(name, "GAME_VALUES")
+        value["selection"] = selection
         return value
     
     @staticmethod

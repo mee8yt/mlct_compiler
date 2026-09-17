@@ -28,7 +28,7 @@ class Unpacker:
                 self.block += 1
                 if self.block > 1:
                     self.addToken(Tokens.NEW_LINE)
-                handler = lang.handlers[block["handler"]] if block["type"] == "block" else {"type": "GLOBAL_COMMENT"}
+                handler = lang.handlers[block["handler"]]
                 if handler["type"] != "GLOBAL_COMMENT":
                     if block["level"] < level:
                         while block["level"] < level:
@@ -147,21 +147,21 @@ class Unpacker:
                         self.addToken(Tokens.OPEN_CONDITION_LEVEL)
                         level += 1
                 # Обработка глобальных комментариев
-                if handler["type"] == "GLOBAL_COMMENT" and block["type"] == "comment" and isActivatorPlaced:
-                    comment = self.getFromCustom("GLOBAL_COMMENT", "CODE_NAMES")
-                    self.addToken(Tokens.CODE, comment)
-                    self.addToken(Tokens.OPEN_PARENT)
-                    if block["args"] is not None:
-                        for arg in block["args"]:
-                            if isinstance(arg, int):
-                                self.addToken(Tokens.NUMBER, arg)
-                            else:
-                                self.addToken(Tokens.STRING, arg)
-                            self.addToken(Tokens.COMMA)
-                            self.addToken(Tokens.SPACE)
-                        del self.tokens[-2:]
-                        self.addToken(Tokens.CLOSE_PARENT)
-                        self.addToken(Tokens.SEMICOLON)
+                # if handler["type"] == "GLOBAL_COMMENT" and block["type"] == "comment" and isActivatorPlaced:
+                #     comment = self.getFromCustom("GLOBAL_COMMENT", "CODE_NAMES")
+                #     self.addToken(Tokens.CODE, comment)
+                #     self.addToken(Tokens.OPEN_PARENT)
+                #     if block["args"] is not None:
+                #         for arg in block["args"]:
+                #             if isinstance(arg, int):
+                #                 self.addToken(Tokens.NUMBER, arg)
+                #             else:
+                #                 self.addToken(Tokens.STRING, arg)
+                #             self.addToken(Tokens.COMMA)
+                #             self.addToken(Tokens.SPACE)
+                #         del self.tokens[-2:]
+                #         self.addToken(Tokens.CLOSE_PARENT)
+                #         self.addToken(Tokens.SEMICOLON)
             # Закрытие линии кода
             while level >= 1:
                 level -= 1

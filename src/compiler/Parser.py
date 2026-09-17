@@ -483,6 +483,12 @@ class Parser:
 	def getVariantByCustomName(self, handler: str = None, name: str = None) -> list:
 		self.null()
 		try:
+			if lang.custom["COMPATIBILITY"]["changed_variant_custom_name"].__contains__(handler) and \
+					lang.custom["COMPATIBILITY"]["changed_variant_custom_name"][handler].__contains__(name):
+				newname = lang.custom["COMPATIBILITY"]["changed_variant_custom_name"][handler][name]
+				ret = list(next(([key, value] for key, value in lang.variants.items() if key == newname and handler == value["handler"])))
+				Error(e.WARNING, e.PARSE_ERROR, e.NAME_DEPRECATED, None, name, ret[1]["customName"])
+				return ret
 			return list(next(([key,value] for key, value in lang.variants.items() if value["customName"] == name and handler == value["handler"])))
 		except StopIteration:
 			Error(e.ERROR, e.PARSE_ERROR, e.NAME_DEFINE_ERROR, name, comment=t.get("error.parser_error.variant_not_found", handler, name), crashContent=self.nodes)

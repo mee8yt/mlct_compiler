@@ -489,7 +489,7 @@
             }
         },
         {
-            "name": "SET_ITEMS_IN_ENDERCHEST",
+            "name": "PLAYER_SET_ITEMS_IN_ENDER_CHEST",
             "customName": "setItemsEnder",
             "args": {
                 "items": {"type": "value", "listed": true, "max": 27},
@@ -1138,7 +1138,7 @@
             "name": "HAND_ANIMATION",
             "customName": "handAnimation",
             "args": {
-                "switch": {"type": "switch", "aliases": ["hand"], "states": ["main_hand", ["off_hand", "second"]]}
+                "switch": {"type": "switch", "aliases": ["hand"], "states": ["main_hand", "off_hand"]}
             }
         },
         {
@@ -1263,7 +1263,7 @@
         },
         {
             "name": "INCREMENT",
-            "customName": "plus",
+            "customName": "add",
             "return": "variable",
             "args": {
                 "variable": {"type": "value", "aliases": ["result", "output"]},
@@ -1272,7 +1272,7 @@
         },
         {
             "name": "DECREMENT",
-            "customName": "minus",
+            "customName": "remove",
             "return": "variable",
             "args": {
                 "variable": {"type": "value", "aliases": ["result", "output"]},
@@ -2366,8 +2366,8 @@
             }
         },
         {
-            "name": "SET_ITEM_IN_ENDER_CHEST",
-            "customName": "setItemInEnderChest",
+            "name": "GAME_SET_ITEM_IN_ENDER_CHEST",
+            "customName": "setItemsEnderChest",
             "args": {
                 "item": {"type": "value"},
                 "numbers": {"type": "value", "listed": true, "max": 27, "aliases": ["slot", "slots"]}
@@ -2549,7 +2549,7 @@
             "customName": "setBossbarProgress",
             "args": {
                 "text": {"type": "value"},
-                "number": {"type": "switch"}
+                "number": {"type": "value"}
             }
         },
         {
@@ -2915,12 +2915,11 @@
                 "switch2": {"type": "switch", "aliases": ["ignoreMeta", "ignoreDurability"], "states": ["false", "true"]},
                 "switch3": {"type": "switch", "aliases": ["ignoreName"], "states": ["false", "true"]},
                 "switch4": {"type": "switch", "aliases": ["ignoreLore", "ignoreDescription"], "states": ["false", "true"]},
-                "switch5": {"type": "switch", "aliases": ["hand"]},
+                "switch5": {"type": "switch", "aliases": ["hand"], "states": ["main_hand", "off_hand"]},
                 "switch6": {"type": "switch", "aliases": ["ignoreNBT"], "states": ["false", "true"]},
                 "switch7": {"type": "switch", "aliases": ["ignoreEnchantments", "ignoreEnch"], "states": ["false", "true"]},
                 "switch8": {"type": "switch", "aliases": ["ignoreMaterial", "ignoreID"], "states": ["false", "true"]},
                 "switch9": {"type": "switch", "aliases": ["ignoreFlags"], "states": ["false", "true"]}
-
             }
         },
         {
@@ -3263,6 +3262,22 @@
             }
         },
         {
+            "name": "COMPATIBILITY",
+            "values": {
+                "changed_variant_name": {
+
+                },
+                "changed_variant_custom_name": {
+                    "PLAYER_ACTION": {
+                        "sendMessage": "SEND_MESSAGE"
+                    }
+                },
+                "changed_handler_of_variant": {
+
+                }
+            }
+        },
+        {
             "name": "VARIABLE_SHELLS",
             "values": {
                 "SAVED_VARIABLE": "s",
@@ -3510,6 +3525,20 @@
                 "SWEEP_ATTACK": "SWEEP_ATTACK",
                 "TOTEM": "TOTEM",
                 "SPIT": "SPIT"
+            }
+        },
+        {
+            "name": "GAME_VALUE_SELECTIONS",
+            "values": {
+                "CURRENT": "selected",
+                "DEFAULT": "default",
+                "DEFAULT_ENTITY": "defaultEntity",
+                "KILLER": "killer",
+                "DAMAGER": "damager",
+                "SHOOTER": "shooter",
+                "PROJECTILE": "projectile",
+                "VICTIM": "victim",
+                "LAST_ENTITY": "lastSpawned"
             }
         }
     ]

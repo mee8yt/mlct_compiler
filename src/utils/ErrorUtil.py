@@ -82,6 +82,8 @@ class Error:
                 return t.get("error.parser_error.syntax_error", self.value)
             case ErrorType.NAME_DEFINE_ERROR:
                 return t.get("error.parser_error.unknown_lang_key", self.value)
+            case ErrorType.NAME_DEPRECATED:
+                return t.get("error.parser_error.deprecated_lang_key", *self.args)
             case ErrorType.POSITION_ERROR:
                 return t.get("error.parser_error.block_buffer", self.value)
             case ErrorType.ENV_VALUE_ERROR:
