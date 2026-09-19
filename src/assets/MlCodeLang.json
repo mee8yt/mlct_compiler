@@ -965,7 +965,7 @@
             }
         },
         {
-            "name": "ROTATE_TO_LOCATION",
+            "name": "ROTATE_ENTITY_TO_LOCATION",
             "customName": "rotateToLocation",
             "args": {
                 "location": {"type": "value"}
@@ -1182,7 +1182,8 @@
             "name": "SET_NAME",
             "customName": "setName",
             "args": {
-                "text": {"type": "value", "aliases": ["name", "nick"]}
+                "text": {"type": "value", "aliases": ["name", "nick"]},
+                "switch": {"type": "switch", "aliases": ["name_visible", "visible"], "states": ["hover", "always"]}
             }
         },
         {
@@ -2965,7 +2966,7 @@
                 "location": {"type": "value"},
                 "number": {"type": "value", "aliases": ["octaves"]},
                 "switch1": {"type": "switch", "aliases": ["tone"], "states": ["G", "A", "B", "C", "D", "E", "F"]},
-                "switch2": {"type": "switch", "states": ["type"], "states": ["flat", "natural", "shape"]}
+                "switch2": {"type": "switch", "aliases": ["type"], "states": ["flat", "natural", "shape"]}
             }
         },
         {
@@ -3372,7 +3373,7 @@
     ],
     "IF_VARIABLE": [
         {
-            "name": "VAlUE_EQUALS",
+            "name": "VALUE_EQUALS",
             "customName": "equals",
             "args": {
                 "value": {"type": "value"},
@@ -3483,7 +3484,7 @@
             "args": {
                 "text": {"type": "value", "aliases": ["regex"]},
                 "texts": {"type": "value", "aliases": ["source"], "listed": true, "max": 27},
-                "switch1": {"type": "switch", "aliases": ["mode"], "states": [""]},
+                "switch1": {"type": "switch", "aliases": ["mode"], "states": ["all", "any"]},
                 "switch2": {"type": "switch", "aliases": ["ignoreCase", "case"], "states": [["false", "consider"], ["true", "ignore"]]},
                 "switch3": {"type": "switch", "aliases": ["ignoreColor", "color"], "states": ["false", ["true", "ignore"]]}
             }
@@ -3656,8 +3657,8 @@
             }
         },
         {
-            "name": "HAVE_PERMISSIONS",
-            "customName": "havePermissions",
+            "name": "HAS_PERMISSIONS",
+            "customName": "hasPermissions",
             "args": {
                 "switch": {"type": "switch", "aliases": ["permission"], "states": ["white_list", "build", ["dev", "code"], "fly"]}
             }
@@ -3856,7 +3857,10 @@
     "SELECT_OBJECT": [
         {
             "name": "SELECT_EVENT_TARGET",
-            "customName": "eventTarget"
+            "customName": "eventTarget",
+            "args": {
+                "switch": {"type": "switch", "aliases": ["target"], "states": [["player", "default"], "entity", "killer", "damager", "shooter", "projectile", "victim"]}
+            }
         },
         {
             "name": "SELECT_DEFAULT_PLAYER",
@@ -3868,7 +3872,10 @@
         },
         {
             "name": "SELECT_TARGET_BY_UUID",
-            "customName": "byUuid"
+            "customName": "byUuid",
+            "args": {
+                "texts": {"type": "value", "listed": true, "max": 27}
+            }
         },
         {
             "name": "SELECT_RANDOM_PLAYER",
@@ -3978,7 +3985,10 @@
         },
         {
             "name": "INVERT_SELECTION",
-            "customName": "invert"
+            "customName": "invert",
+            "args": {
+                "switch": {"type": "switch", "aliases": ["target"], "states": ["players", "mobs", "entities"]}
+            }
         },
         {
             "name": "FILTER_BY_DISTANCE",
